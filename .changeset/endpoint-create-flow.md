@@ -1,11 +1,11 @@
 ---
-'@openchoreo/backstage-plugin': minor
-'@openchoreo/backstage-plugin-react': minor
-'@openchoreo/backstage-plugin-common': minor
-'@openchoreo/backstage-plugin-catalog-backend-module': minor
-'@openchoreo/backstage-plugin-scaffolder-backend-module': minor
-'@openchoreo/backstage-plugin-permission-backend-module-openchoreo-policy': minor
-'@openchoreo/backstage-portal-app': minor
+'@openriti/backstage-plugin': minor
+'@openriti/backstage-plugin-react': minor
+'@openriti/backstage-plugin-common': minor
+'@openriti/backstage-plugin-catalog-backend-module': minor
+'@openriti/backstage-plugin-scaffolder-backend-module': minor
+'@openriti/backstage-plugin-permission-backend-module-openriti-policy': minor
+'@openriti/backstage-portal-app': minor
 ---
 
 Create Endpoints from a project. The project's Create button has a Create
@@ -23,7 +23,7 @@ The wizard asks for:
 
 The wizard can also add an API schema to the Endpoint. It is optional and off by
 default; turned on, it starts from the first backend's workload endpoint schema
-and can be edited. The new `openchoreo:endpoint:create` action
+and can be edited. The new `openriti:endpoint:create` action
 creates the Endpoint and adds it, with the API entity for its schema, to the
 catalog straight away.
 
@@ -31,4 +31,4 @@ An Endpoint's API entity is named `endpoint-<name>`. When that would exceed the
 catalog's 63-character limit, the name is cut and suffixed with a hash of the
 Endpoint name, so long Endpoint names still get their API entity.
 
-Creating Endpoints is gated by the new `openchoreo.endpoint.create` permission.
+Creating Endpoints is gated by the new `openriti.endpoint.create` permission.

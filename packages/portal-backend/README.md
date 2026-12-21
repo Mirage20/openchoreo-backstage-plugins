@@ -1,4 +1,4 @@
-# @openchoreo/backstage-portal-backend
+# @openriti/backstage-portal-backend
 
 The OpenRiti Portal's backend composition as a reusable package. It bundles
 every backend plugin, module, and service factory the stock portal runs, so a
@@ -6,7 +6,7 @@ custom portal backend is a few lines:
 
 ```ts
 import { createBackend } from '@backstage/backend-defaults';
-import { portalBackendFeatures } from '@openchoreo/backstage-portal-backend';
+import { portalBackendFeatures } from '@openriti/backstage-portal-backend';
 
 const backend = createBackend();
 
@@ -33,11 +33,11 @@ backend.start();
 
 `portalBackendFeatures` includes the root router because the bundled
 OpenRiti permission policy needs its IDP-token middleware — without it,
-`openchoreo.*` authorization silently fails closed. Adding a second
+`openriti.*` authorization silently fails closed. Adding a second
 root-router factory next to the bundle fails startup with
 `Duplicate service implementations provided for core.rootHttpRouter`.
 
 To bring your own root router, skip the bundle and compose from the exported
 building blocks (`portalServiceFactories` + `portalFeatureLoaders`), making
 sure your router still applies `createIdpTokenHeaderMiddleware` from
-`@openchoreo/openchoreo-auth`.
+`@openriti/openriti-auth`.

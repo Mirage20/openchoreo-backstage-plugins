@@ -1,11 +1,11 @@
 import { ConfigReader } from '@backstage/config';
 import { resolveAsyncFeatures } from '@backstage/frontend-defaults';
-import openchoreoCiPluginAlpha from '@openchoreo/backstage-plugin-openchoreo-ci/alpha';
-import openchoreoObservabilityPluginAlpha from '@openchoreo/backstage-plugin-openchoreo-observability/alpha';
-import openchoreoPluginAlpha, {
-  openChoreoAppModule,
-} from '@openchoreo/backstage-plugin/alpha';
-import platformEngineerCorePluginAlpha from '@openchoreo/backstage-plugin-platform-engineer-core/alpha';
+import openritiCiPluginAlpha from '@openriti/backstage-plugin-openriti-ci/alpha';
+import openritiObservabilityPluginAlpha from '@openriti/backstage-plugin-openriti-observability/alpha';
+import openritiPluginAlpha, {
+  openRitiAppModule,
+} from '@openriti/backstage-plugin/alpha';
+import platformEngineerCorePluginAlpha from '@openriti/backstage-plugin-platform-engineer-core/alpha';
 
 import portalFeatureLoader, { portalFeatures } from './alpha';
 import { appModule } from './appModule';
@@ -16,7 +16,7 @@ import { customAppModule } from './apis/customOverrides';
  * this file's *default* export. These tests pin the two properties that make
  * that safe: the default export is the shape discovery accepts, and the feature
  * order survives being resolved through the loader (and the nested loader
- * inside `@openchoreo/backstage-plugin/alpha`).
+ * inside `@openriti/backstage-plugin/alpha`).
  *
  * Order is asserted by reference rather than by plugin id because several
  * entries are modules or loaders, which carry no id.
@@ -43,13 +43,13 @@ describe('portal feature loader', () => {
     ],
     [
       'Build (CI) before Deploy (base) in the `deployment` tab group',
-      openchoreoCiPluginAlpha,
-      openchoreoPluginAlpha,
+      openritiCiPluginAlpha,
+      openritiPluginAlpha,
     ],
     [
       'Platform Overview before Platform Logs',
       platformEngineerCorePluginAlpha,
-      openchoreoObservabilityPluginAlpha,
+      openritiObservabilityPluginAlpha,
     ],
   ])('keeps %s', (_label, first, second) => {
     it('in the declared order', () => {
@@ -69,7 +69,7 @@ describe('portal feature loader', () => {
 
     // `resolveAsyncFeatures` splices a loader's features in at the loader's
     // own position, so the resolved list is `portalFeatures` with the nested
-    // `@openchoreo/backstage-plugin/alpha` loader expanded in place. Every
+    // `@openriti/backstage-plugin/alpha` loader expanded in place. Every
     // feature we declared must still arrive in the order we declared it.
     const resolved = new Set<unknown>(features);
     const declared = portalFeatures.filter(f => resolved.has(f));
@@ -88,18 +88,18 @@ describe('portal feature loader', () => {
     });
 
     // Resolution expands loaders but does *not* de-duplicate features, so
-    // `openChoreoAppModule` arrives twice: once from its explicit slot near the
+    // `openRitiAppModule` arrives twice: once from its explicit slot near the
     // top of `portalFeatures`, and again from the nested
-    // `@openchoreo/backstage-plugin/alpha` loader much further down.
+    // `@openriti/backstage-plugin/alpha` loader much further down.
     expect(
-      features.filter(f => f === openChoreoAppModule).length,
+      features.filter(f => f === openRitiAppModule).length,
     ).toBeGreaterThan(1);
 
     // That is safe only because `prepareSpecializedApp` de-duplicates on first
     // insertion, so the early slot is the one that takes effect — which is what
     // keeps the module's API overrides ahead of the `withOverrides` below it.
     // Removing the explicit slot as "redundant" would silently move it.
-    expect(features.indexOf(openChoreoAppModule)).toBeLessThan(
+    expect(features.indexOf(openRitiAppModule)).toBeLessThan(
       features.indexOf(customAppModule),
     );
   });

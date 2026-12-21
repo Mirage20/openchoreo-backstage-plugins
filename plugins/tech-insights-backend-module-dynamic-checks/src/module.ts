@@ -13,7 +13,7 @@ import {
   JsonRulesEngineFactCheckerFactory,
   type TechInsightJsonRuleCheck,
 } from '@backstage-community/plugin-tech-insights-backend-module-jsonfc';
-import { dynamicChecksPermissions } from '@openchoreo/backstage-plugin-tech-insights-dynamic-checks-common';
+import { dynamicChecksPermissions } from '@openriti/backstage-plugin-tech-insights-dynamic-checks-common';
 import { DynamicCheckRegistry } from './DynamicCheckRegistry';
 import {
   EvaluableCheckRegistry,
@@ -23,12 +23,12 @@ import type { CheckEvaluation } from './dryRun';
 import { createEntityAccessGate } from './entityAccess';
 import { registeredFactStore } from './registeredFactStore';
 import { createDynamicChecksRouter } from './router';
-import { seedOpenChoreoStarterChecks } from './starterChecks';
+import { seedOpenRitiStarterChecks } from './starterChecks';
 import { CheckValidator } from './validation';
 import { registerCheckActions } from './actions';
 
 const migrationsDir = resolvePackagePath(
-  '@openchoreo/backstage-plugin-tech-insights-backend-module-dynamic-checks',
+  '@openriti/backstage-plugin-tech-insights-backend-module-dynamic-checks',
   'migrations',
 );
 
@@ -83,10 +83,10 @@ export const techInsightsModuleDynamicChecks = createBackendModule({
           });
           if (
             config.getOptionalBoolean(
-              'techInsights.dynamicChecks.openchoreoStarterChecks',
+              'techInsights.dynamicChecks.openritiStarterChecks',
             )
           ) {
-            await seedOpenChoreoStarterChecks(client);
+            await seedOpenRitiStarterChecks(client);
           }
         }
 

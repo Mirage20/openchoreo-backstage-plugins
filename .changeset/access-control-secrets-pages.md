@@ -1,5 +1,5 @@
 ---
-'@openchoreo/backstage-plugin': minor
+'@openriti/backstage-plugin': minor
 ---
 
 Contribute Access Control and Secrets as tabs on Backstage's user-settings
@@ -11,7 +11,7 @@ surface them — the only page this plugin registered was the exec terminal.
 
 They now ship as `SubPageBlueprint` extensions attached to `page:user-settings`
 at `access-control` and `secrets`. Settings tabs rather than standalone pages,
-because that is where the OpenChoreo portal already places them: every host
+because that is where the OpenRiti portal already places them: every host
 ends up with the same layout instead of the portal and its adopters diverging.
 A host that would rather place them itself can switch them off through
 `app.extensions`.

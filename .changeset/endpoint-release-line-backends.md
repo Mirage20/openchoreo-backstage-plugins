@@ -1,9 +1,9 @@
 ---
-'@openchoreo/backstage-plugin': minor
-'@openchoreo/backstage-plugin-backend': minor
-'@openchoreo/backstage-plugin-common': minor
-'@openchoreo/backstage-plugin-catalog-backend-module': minor
-'@openchoreo/openchoreo-client-node': minor
+'@openriti/backstage-plugin': minor
+'@openriti/backstage-plugin-backend': minor
+'@openriti/backstage-plugin-common': minor
+'@openriti/backstage-plugin-catalog-backend-module': minor
+'@openriti/openriti-client-node': minor
 ---
 
 Route an Endpoint's traffic to a component's release lines, for a canary.
@@ -20,8 +20,8 @@ another line moves the Endpoint to its component, and one on another component
 moves it to the project.
 
 Endpoint entities keep each backend's `releaseLine`, and carry the owning line
-in the `openchoreo.io/endpoint-owner-release-line` annotation.
+in the `openriti.io/endpoint-owner-release-line` annotation.
 
-The OpenChoreo API client is synced to openchoreo `main`, which adds
+The OpenRiti API client is synced to openriti `main`, which adds
 `backendRefs[].component.releaseLine` and `spec.owner.releaseLineName` to
 Endpoints.

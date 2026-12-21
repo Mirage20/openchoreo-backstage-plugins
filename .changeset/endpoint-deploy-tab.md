@@ -1,7 +1,7 @@
 ---
-'@openchoreo/backstage-plugin': minor
-'@openchoreo/backstage-plugin-react': minor
-'@openchoreo/backstage-plugin-common': minor
+'@openriti/backstage-plugin': minor
+'@openriti/backstage-plugin-react': minor
+'@openriti/backstage-plugin-common': minor
 ---
 
 Add a Deploy tab to Endpoint entities. It shows the project's deployment
@@ -15,7 +15,7 @@ whether it is behind the environment before it. From the tab you can:
 - edit per-environment overrides against the pinned release's schema;
 - view the release manifest, or remove the deployment from an environment.
 
-These actions are gated by new `openchoreo.endpointreleasebinding.create`,
+These actions are gated by new `openriti.endpointreleasebinding.create`,
 `.update` and `.delete` permissions, scoped per environment.
 
 The pipeline canvas and release manifest dialog are now shared between the

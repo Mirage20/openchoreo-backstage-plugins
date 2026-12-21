@@ -2,9 +2,9 @@ import { Box, makeStyles } from '@material-ui/core';
 import { Typography } from '@material-ui/core';
 import {
   brandName,
-  OpenChoreoIcon,
+  OpenRitiIcon,
   useBranding,
-} from '@openchoreo/backstage-design-system';
+} from '@openriti/backstage-design-system';
 
 const useStyles = makeStyles(theme => ({
   logoText: {
@@ -28,7 +28,7 @@ const LogoFull = () => {
 
   return (
     <Box display="flex" alignItems="center" gridGap={8}>
-      <OpenChoreoIcon />
+      <OpenRitiIcon />
       <Typography variant="h3" className={classes.logoText} color="secondary">
         {brandName(branding)}
       </Typography>

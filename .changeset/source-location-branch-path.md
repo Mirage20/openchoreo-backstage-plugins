@@ -1,6 +1,6 @@
 ---
-'@openchoreo/backstage-plugin-common': minor
-'@openchoreo/backstage-plugin-catalog-backend-module': patch
+'@openriti/backstage-plugin-common': minor
+'@openriti/backstage-plugin-catalog-backend-module': patch
 ---
 
 Synced Components hosted on GitHub or GitLab now carry
@@ -9,9 +9,9 @@ Synced Components hosted on GitHub or GitLab now carry
 bare repository URL. The trailing `/` marks it as a folder, which Backstage
 needs to resolve relative paths against it. Tools that read the standard
 annotation (the "View source" link, Tech Insights fact retrievers) get the
-branch and the component's folder without an OpenChoreo-specific annotation.
+branch and the component's folder without an OpenRiti-specific annotation.
 Other hosts, such as Bitbucket and Azure DevOps, lay out these URLs
-differently and keep the repository URL. `openchoreo.io/branch` is still
+differently and keep the repository URL. `openriti.io/branch` is still
 written, because a branch name containing `/` can't be told apart from the
 folder after it in a URL.
 

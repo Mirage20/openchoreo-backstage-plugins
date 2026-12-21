@@ -9,8 +9,8 @@ import {
   ContainedCatalogGraphCard,
   EntityWarningStrip,
   ForeignCardsSection,
-  OpenChoreoAboutCard,
-} from '@openchoreo/backstage-plugin';
+  OpenRitiAboutCard,
+} from '@openriti/backstage-plugin';
 
 // Normalize title size across BUI cards (h3.bui-Text) and MUI cards
 // (MuiCardHeader-title-* — hashed in this app, matched via [class*=...]).
@@ -37,7 +37,7 @@ export default function ApiOverviewLayout({ cards }: EntityContentLayoutProps) {
         <ConsumingComponentsCard />
       </Grid>
       <Grid item md={6} xs={12}>
-        <OpenChoreoAboutCard variant="gridItem" showEditIcon />
+        <OpenRitiAboutCard variant="gridItem" showEditIcon />
       </Grid>
       <Grid item md={6} xs={12}>
         <ContainedCatalogGraphCard height={400} />

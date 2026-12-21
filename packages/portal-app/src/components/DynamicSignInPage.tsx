@@ -1,15 +1,15 @@
 import { SignInPage } from '@backstage/core-components';
 import { configApiRef, useApi } from '@backstage/core-plugin-api';
 import type { SignInPageProps } from '@backstage/plugin-app-react';
-import { openChoreoAuthApiRef } from '@openchoreo/backstage-plugin';
-import { brandName, useBranding } from '@openchoreo/backstage-design-system';
+import { openRitiAuthApiRef } from '@openriti/backstage-plugin';
+import { brandName, useBranding } from '@openriti/backstage-design-system';
 
 /**
  * Dynamic SignInPage that switches between OpenRiti OIDC and guest mode
  * based on `openriti.features.auth.enabled`.
  *
  * - `auth.enabled = true`  (default): OpenRiti IDP OAuth via the
- *   `openChoreoAuthApiRef`. The SignInPage shows a login button.
+ *   `openRitiAuthApiRef`. The SignInPage shows a login button.
  * - `auth.enabled = false`: Backstage's built-in `guest` provider with
  *   `auto`, so we auto-sign-in.
  *
@@ -35,7 +35,7 @@ export function DynamicSignInPage(props: SignInPageProps) {
         id: 'openriti-auth',
         title: name,
         message: `Sign in using ${name}`,
-        apiRef: openChoreoAuthApiRef,
+        apiRef: openRitiAuthApiRef,
       }}
     />
   );

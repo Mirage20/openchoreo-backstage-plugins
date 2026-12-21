@@ -1,17 +1,17 @@
 ---
-'@openchoreo/backstage-plugin': minor
-'@openchoreo/backstage-plugin-backend': minor
-'@openchoreo/backstage-plugin-react': minor
-'@openchoreo/backstage-plugin-common': minor
-'@openchoreo/backstage-plugin-catalog-backend-module': minor
-'@openchoreo/backstage-plugin-permission-backend-module-openchoreo-policy': minor
-'@openchoreo/openchoreo-client-node': minor
-'@openchoreo/backstage-design-system': minor
-'@openchoreo/backstage-plugin-openchoreo-ci': minor
-'@openchoreo/backstage-plugin-openchoreo-observability': minor
-'@openchoreo/cell-diagram': minor
-'@openchoreo/backstage-portal-app': minor
-'@openchoreo/backstage-plugin-openchoreo-workflows-backend': patch
+'@openriti/backstage-plugin': minor
+'@openriti/backstage-plugin-backend': minor
+'@openriti/backstage-plugin-react': minor
+'@openriti/backstage-plugin-common': minor
+'@openriti/backstage-plugin-catalog-backend-module': minor
+'@openriti/backstage-plugin-permission-backend-module-openriti-policy': minor
+'@openriti/openriti-client-node': minor
+'@openriti/backstage-design-system': minor
+'@openriti/backstage-plugin-openriti-ci': minor
+'@openriti/backstage-plugin-openriti-observability': minor
+'@openriti/cell-diagram': minor
+'@openriti/backstage-portal-app': minor
+'@openriti/backstage-plugin-openriti-workflows-backend': patch
 ---
 
 Support components with release lines.
@@ -28,7 +28,7 @@ Support components with release lines.
 - Cost Insights applies a recommendation to the binding of the selected release line, and refuses a binding of another line. For a component with release lines, Apply is disabled until a line is chosen, since a recommendation for all lines matches no single binding.
 - Workflow runs returned by the workflows backend include their labels, so a run can be matched to its release line.
 - The environment overview lists each release line deployed in an environment as its own row, linked to the line's page, and Recent Deployments shows release lines next to components. `GET /release-bindings` returns the main line's bindings without a line, and every line's with `allReleaseLines=true`.
-- The unused `promoteToEnvironment` client method and the backend `/promote-deployment` route are removed. The OpenChoreo API no longer has the promote endpoint they called, and the Promote action deploys through the release binding instead.
-- A new release line's Workload and bindings are named as OpenChoreo names a line's objects, `{component}-{line}-{hash}`, so they never take a name another component needs. Deploy, promote, saving overrides and removing a deployment find a line's binding by its owner (component, line and environment) rather than by name, since a binding created elsewhere may be named otherwise.
+- The unused `promoteToEnvironment` client method and the backend `/promote-deployment` route are removed. The OpenRiti API no longer has the promote endpoint they called, and the Promote action deploys through the release binding instead.
+- A new release line's Workload and bindings are named as OpenRiti names a line's objects, `{component}-{line}-{hash}`, so they never take a name another component needs. Deploy, promote, saving overrides and removing a deployment find a line's binding by its owner (component, line and environment) rather than by name, since a binding created elsewhere may be named otherwise.
 
 Components without release lines behave as before.

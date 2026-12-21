@@ -1,9 +1,9 @@
-# @openchoreo/cell-diagram
+# @openriti/cell-diagram
 
 A React component library that visualizes cell architectures.
 
 > Previously published as `@wso2/cell-diagram`. The exported API is unchanged;
-> only the package name has moved into the `@openchoreo` scope.
+> only the package name has moved into the `@openriti` scope.
 
 ## Provenance
 
@@ -11,7 +11,7 @@ This package was imported into the monorepo from
 [`wso2/cell-diagram`](https://github.com/wso2/cell-diagram) at commit
 [`d590506`](https://github.com/wso2/cell-diagram/commit/d590506cecdc1eee478a057a5f535075d5f56dde)
 (last published as `@wso2/cell-diagram@0.3.1`), per
-[openchoreo/openchoreo#4003](https://github.com/openchoreo/openchoreo/issues/4003).
+[openriti-platform/openriti#4003](https://github.com/openriti-platform/openriti/issues/4003).
 The original repository's git history is preserved upstream; it is not
 reproduced here because the PR lands as a single squashed commit. The source is
 unchanged in behaviour — only adapted to the monorepo's strict TypeScript and
@@ -21,13 +21,13 @@ convention (the package remains Apache-2.0 licensed; see `package.json`).
 ## Installation
 
 ```bash
-npm install @openchoreo/cell-diagram
+npm install @openriti/cell-diagram
 ```
 
 ## Basic usage
 
 ```tsx
-import { CellDiagram } from '@openchoreo/cell-diagram';
+import { CellDiagram } from '@openriti/cell-diagram';
 
 <CellDiagram project={project} />;
 ```
@@ -42,7 +42,7 @@ light appearance.
 ### Switching modes
 
 ```tsx
-import { CellDiagram } from '@openchoreo/cell-diagram';
+import { CellDiagram } from '@openriti/cell-diagram';
 
 // Follow the host application's theme.
 <CellDiagram project={project} mode={isDarkTheme ? 'dark' : 'light'} />;
@@ -74,7 +74,7 @@ For host apps that want to snap accents to their own brand without giving up
 the rest of the preset, pass `colors`:
 
 ```tsx
-import { CellDiagram, CellDiagramColors } from '@openchoreo/cell-diagram';
+import { CellDiagram, CellDiagramColors } from '@openriti/cell-diagram';
 
 const brandOverride: Partial<CellDiagramColors> = {
   PRIMARY: '#22D3EE',
@@ -102,8 +102,8 @@ This package builds with `backstage-cli` and ships a Storybook (Vite builder)
 for local component development:
 
 ```bash
-yarn workspace @openchoreo/cell-diagram storybook   # http://localhost:6006
-yarn workspace @openchoreo/cell-diagram build       # dist/ (esm + cjs + types)
+yarn workspace @openriti/cell-diagram storybook   # http://localhost:6006
+yarn workspace @openriti/cell-diagram build       # dist/ (esm + cjs + types)
 ```
 
 ## Migration from `0.2.x`

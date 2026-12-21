@@ -1,4 +1,4 @@
-# @openchoreo/backstage-plugin-tech-insights-backend-module-github
+# @openriti/backstage-plugin-tech-insights-backend-module-github
 
 A Tech Insights fact retriever, `githubRepositoryFactRetriever`, that reads the GitHub repository
 behind each Component and ReleaseLine and the protection of the branch it builds from, through the
@@ -20,7 +20,7 @@ failing the component. A check that should fail such a component reads `githubRe
 A component whose source isn't on GitHub resolves the same way. OpenRiti writes a
 folder path into `backstage.io/source-location` only for hosts named `github` or `gitlab`, so a
 GitHub Enterprise host such as `ghe.example.com` gets the bare repository URL. The branch still
-comes from `openchoreo.io/branch`.
+comes from `openriti.io/branch`.
 
 When only part of a repository can be read, the facts that depend on that part are left out and the
 rest are still reported. jsonfc skips a check whose facts are missing. If the folder listings are
@@ -32,7 +32,7 @@ request and forbidding force pushes are examples, since the other source can't l
 
 ```ts
 backend.add(
-  import('@openchoreo/backstage-plugin-tech-insights-backend-module-github'),
+  import('@openriti/backstage-plugin-tech-insights-backend-module-github'),
 );
 ```
 
@@ -66,7 +66,7 @@ so the next run may start there again.
 The repository comes from the first entity annotation that resolves to a host under
 `integrations.github`, by default `backstage.io/source-location`, then `github.com/project-slug`.
 The branch comes from the first `branchAnnotations` entry present, by default
-`openchoreo.io/branch`, where OpenRiti records the build branch of a component or a release line.
+`openriti.io/branch`, where OpenRiti records the build branch of a component or a release line.
 Without one it's the ref in the repository URL, else the repository's default branch. A branch
 name can contain `/`, so
 for a URL like `…/tree/feature/login/svc/` the retriever tries `feature`, then `feature/login`, and

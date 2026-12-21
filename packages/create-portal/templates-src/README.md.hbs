@@ -2,9 +2,9 @@
 
 Your custom [OpenRiti](https://openriti.dev) Portal — a thin
 [Backstage](https://backstage.io) app built on the published
-`@openchoreo/backstage-portal-app` and `@openchoreo/backstage-portal-backend`
+`@openriti/backstage-portal-app` and `@openriti/backstage-portal-backend`
 packages, pinned to portal release `{{version}}` (the `resolutions` in the
-root `package.json` hold every `@openchoreo/*` package to it).
+root `package.json` hold every `@openriti/*` package to it).
 
 You own this repository: add plugins, replace pages, and re-brand without
 forking the OpenRiti portal monorepo.
@@ -14,10 +14,10 @@ forking the OpenRiti portal monorepo.
 - Node.js 24.15+ or 26.13+, and Yarn (via `corepack enable`; the repo pins its
   own Yarn under `.yarn/releases`). Node 26 doesn't bundle Corepack: run
   `npm install -g corepack` first.
-- `@openchoreo/*` packages resolve from `{{{registry}}}` (see `.yarnrc.yml`).
+- `@openriti/*` packages resolve from `{{{registry}}}` (see `.yarnrc.yml`).
   If you point that at a private registry, set an `npmAuthToken` for the
-  `openchoreo` scope in your user-level `~/.yarnrc.yml` — don't commit
-  registry tokens to this repo. Only the `openchoreo` scope uses it; to
+  `openriti` scope in your user-level `~/.yarnrc.yml` — don't commit
+  registry tokens to this repo. Only the `openriti` scope uses it; to
   install every other package through a mirror too, set
   `npmRegistryServer` as well.
 
@@ -60,9 +60,9 @@ extension, so most changes are configuration, not code:
 app:
   extensions:
     # Hide a tab or a page you don't use
-    - entity-content:openchoreo-observability/wirelogs: false
+    - entity-content:openriti-observability/wirelogs: false
     # Move a tab into a different group
-    - entity-content:openchoreo-ci/workflows:
+    - entity-content:openriti-ci/workflows:
         config:
           group: development
 ```
@@ -82,7 +82,7 @@ uses:
 import { createFrontendModule } from '@backstage/frontend-plugin-api';
 import { EntityContentBlueprint } from '@backstage/plugin-catalog-react/alpha';
 
-// Replaces entity-content:openchoreo-ci/workflows
+// Replaces entity-content:openriti-ci/workflows
 const buildTab = EntityContentBlueprint.make({
   name: 'workflows',
   params: {
@@ -94,7 +94,7 @@ const buildTab = EntityContentBlueprint.make({
 
 export default createApp({
   features: [
-    createFrontendModule({ pluginId: 'openchoreo-ci', extensions: [buildTab] }),
+    createFrontendModule({ pluginId: 'openriti-ci', extensions: [buildTab] }),
   ],
   // ...
 }).createRoot();
@@ -152,11 +152,11 @@ helm upgrade openriti-control-plane … \
 Every release is published as a tag of the
 [`openriti-platform/portal-template`](https://github.com/openriti-platform/portal-template)
 repo. Merging that tag brings in everything the release changed — the
-`@openchoreo/*` versions, configs, the Dockerfile, scaffolder templates and
-`.openchoreo-portal.json` — while git keeps your own changes.
+`@openriti/*` versions, configs, the Dockerfile, scaffolder templates and
+`.openriti-portal.json` — while git keeps your own changes.
 
 Once, right after scaffolding, record the template release you started
-from (`.openchoreo-portal.json` names it) as the merge base. This merge
+from (`.openriti-portal.json` names it) as the merge base. This merge
 changes no files — it only links the histories:
 
 ```sh

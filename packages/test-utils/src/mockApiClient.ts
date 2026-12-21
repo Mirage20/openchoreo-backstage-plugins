@@ -12,15 +12,15 @@ export interface MockApiClient {
 
 /**
  * Creates a set of jest mock functions representing an OpenRiti API client.
- * Use these mocks in your jest.mock() block for '@openchoreo/openchoreo-client-node'.
+ * Use these mocks in your jest.mock() block for '@openriti/openriti-client-node'.
  *
  * @example
  * ```ts
  * const mocks = createMockApiClient();
  *
- * jest.mock('@openchoreo/openchoreo-client-node', () => ({
- *   ...jest.requireActual('@openchoreo/openchoreo-client-node'),
- *   createOpenChoreoApiClient: jest.fn(() => mocks),
+ * jest.mock('@openriti/openriti-client-node', () => ({
+ *   ...jest.requireActual('@openriti/openriti-client-node'),
+ *   createOpenRitiApiClient: jest.fn(() => mocks),
  * }));
  * ```
  */

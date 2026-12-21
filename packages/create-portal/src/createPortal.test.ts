@@ -72,7 +72,7 @@ describe('createPortal', () => {
     jest.mocked(checkYarnTask).mockClear();
     jest.mocked(commitLockfileTask).mockClear();
     jest.mocked(exec).mockReset();
-    delete process.env.OPENCHOREO_PORTAL_NAME;
+    delete process.env.OPENRITI_PORTAL_NAME;
     await fs.rm(root, { recursive: true, force: true });
   });
 
@@ -101,7 +101,7 @@ describe('createPortal', () => {
   });
 
   it('scaffolds into an explicit --path and takes the name from the environment', async () => {
-    process.env.OPENCHOREO_PORTAL_NAME = 'env-portal';
+    process.env.OPENRITI_PORTAL_NAME = 'env-portal';
 
     await createPortal({ ...baseOpts(), path: 'elsewhere' });
 
@@ -128,9 +128,9 @@ describe('createPortal', () => {
         .registry;
     };
 
-    it('uses the registry npm is configured to use for @openchoreo', async () => {
+    it('uses the registry npm is configured to use for @openriti', async () => {
       npmConfig({
-        '@openchoreo:registry': 'http://mirror.internal:4873/',
+        '@openriti:registry': 'http://mirror.internal:4873/',
         registry: 'https://registry.npmjs.org/',
       });
 
